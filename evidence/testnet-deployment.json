@@ -1,0 +1,59 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "deployedAt": "2026-12-26T17:20:00Z",
+  "protocolVersion": 30,
+  "identities": {
+    "admin": "GDXGY422EJ6LFSJL2KET3MCHFERSMLEVW442TKAM5OCXD4F5ZKTEW7MA",
+    "owner": "GDSFBFLZFQBCZKUSZQPHSPAY3EKHYS3WE45RKWTBTZ3GKTBPENY67GT3",
+    "keeper": "GCZ2TNQNTCSCKZF45SDZZKKIZYRBJOEET6HYSQ4KPRAFHQD5SR2UM2KY"
+  },
+  "contracts": {
+    "xlmSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "keepaliveVault": "CABCIQT3GHYPGOAACF3XPKUIXBYKEBWZ47Z5RB57CFCRKBUSHC55SA3I",
+    "demoTarget": "CBIGVESTFAZ273AGFHAHIZND3SSOE3KJIMMJVHGS6BFQRONVBQ55EONL"
+  },
+  "wasmHashes": {
+    "keepaliveVault": "e9427f3b76755dd25a6ec238e58a27a5103ccaeef5cebfede3b080a597fdeabe",
+    "demoTarget": "8da09534fff72e4635b39435d5f7c8b60f6765d9a6eddc7260782e79cd72a72b"
+  },
+  "transactions": {
+    "initializeVault": {
+      "hash": "20221242cc5b86bfd3e10401ab105b6842e1b2869881c7306f270b3ef345185f",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/20221242cc5b86bfd3e10401ab105b6842e1b2869881c7306f270b3ef345185f"
+    },
+    "initializeDemoTarget": {
+      "hash": "1af7b7bc73eccd334a1fc03e287ee3e23655804c4f716d1e9ec1d02b43558e2f",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1af7b7bc73eccd334a1fc03e287ee3e23655804c4f716d1e9ec1d02b43558e2f"
+    },
+    "setDemoEntry": {
+      "hash": "f1a41cf548486c29fe4256980d318d3cc8b2bc53936c5813c7e152c6c2cb8f75",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f1a41cf548486c29fe4256980d318d3cc8b2bc53936c5813c7e152c6c2cb8f75",
+      "key": "price_feed",
+      "value": "XLM/USD=0.25"
+    },
+    "createPolicy": {
+      "hash": "e4ede21213a01bc0955a7a7fe98a7d9e1eb25b03d8619007108f874b9484c2c4",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e4ede21213a01bc0955a7a7fe98a7d9e1eb25b03d8619007108f874b9484c2c4",
+      "policyId": 1,
+      "extendTo": 2500000,
+      "minExtension": 1000,
+      "maxExtension": 50000,
+      "cooldownLedgers": 20,
+      "bountyPerRenewStroops": "10000000",
+      "initialDepositStroops": "100000000"
+    },
+    "firstRenewal": {
+      "hash": "92d8bbb6c6b4abe09248b28fe3586025b2bdf336ecd475718e534f2b198138bb",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/92d8bbb6c6b4abe09248b28fe3586025b2bdf336ecd475718e534f2b198138bb",
+      "policyId": 1,
+      "ledger": 6456415,
+      "bountyPaidStroops": "10000000",
+      "budgetRemainingStroops": "90000000",
+      "totalRenewals": 1,
+      "postRenewObservedLatestLedger": 6456421,
+      "postRenewDemoTargetLiveUntilLedger": 6627252
+    }
+  }
+}

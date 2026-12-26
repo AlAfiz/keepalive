@@ -6,7 +6,7 @@
   "description": "KeepAlive developer-infrastructure dashboard: Mainnet Health Audit, Testnet Keeper Vault, and Adversarial Judge Mode",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit"

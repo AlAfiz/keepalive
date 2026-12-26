@@ -1,0 +1,506 @@
+{
+  "report": {
+    "schemaVersion": "1.0.0",
+    "generatedAt": "2026-12-26T17:37:29.157Z",
+    "network": "mainnet",
+    "networkPassphrase": "Public Global Stellar Network ; September 2015",
+    "rpcUrl": "https://mainnet.sorobanrpc.com",
+    "latestLedger": 66203034,
+    "ledgersPerDayEstimate": 17280,
+    "summary": {
+      "totalScanned": 11,
+      "healthy": 9,
+      "warning": 1,
+      "critical": 1,
+      "archived": 0,
+      "cap85ExternalRefs": 0
+    },
+    "contracts": [
+      {
+        "name": "Native XLM (SAC)",
+        "category": "Native Asset",
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "sourceUrl": "https://developers.stellar.org/docs/tokens/stellar-asset-contract",
+        "executableKind": "STELLAR_ASSET",
+        "wasmHash": null,
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 69123283,
+        "codeLiveUntilLedger": null,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 69123283,
+        "ledgersRemaining": 2920249,
+        "estimatedDaysRemaining": 169,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "51008",
+            "minResourceFeeXlm": "0.0051008"
+          }
+        ]
+      },
+      {
+        "name": "Circle USDC (SAC)",
+        "category": "Stablecoin",
+        "contractId": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "sourceUrl": "https://developers.stellar.org/docs/build/agentic-payments/x402#mainnet-usdc",
+        "executableKind": "STELLAR_ASSET",
+        "wasmHash": null,
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 69095570,
+        "codeLiveUntilLedger": null,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 69095570,
+        "ledgersRemaining": 2892536,
+        "estimatedDaysRemaining": 167.39,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "102468",
+            "minResourceFeeXlm": "0.0102468"
+          }
+        ]
+      },
+      {
+        "name": "Blend v2 Backstop",
+        "category": "Lending",
+        "contractId": "CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7",
+        "sourceUrl": "https://github.com/blend-capital/blend-ui/blob/main/mainnet-deployments.md",
+        "executableKind": "WASM",
+        "wasmHash": "c1f4502a757e25c611f5a159bc1ab0eef64085adac6c68123dca66e87faffbc2",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 66694951,
+        "codeLiveUntilLedger": 66720220,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 66694951,
+        "ledgersRemaining": 491917,
+        "estimatedDaysRemaining": 28.47,
+        "riskTier": "WARNING",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "300551",
+            "minResourceFeeXlm": "0.0300551"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "241391661",
+            "minResourceFeeXlm": "24.1391661"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "603028327",
+            "minResourceFeeXlm": "60.3028327"
+          }
+        ]
+      },
+      {
+        "name": "Blend v2 Emitter",
+        "category": "Lending",
+        "contractId": "CCOQM6S7ICIUWA225O5PSJWUBEMXGFSSW2PQFO6FP4DQEKMS5DASRGRR",
+        "sourceUrl": "https://github.com/blend-capital/blend-ui/blob/main/mainnet-deployments.md",
+        "executableKind": "WASM",
+        "wasmHash": "438a5528cff17ede6fe515f095c43c5f15727af17d006971485e52462e7e7b89",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 66867563,
+        "codeLiveUntilLedger": 66867563,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 66867563,
+        "ledgersRemaining": 664529,
+        "estimatedDaysRemaining": 38.46,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "74493542",
+            "minResourceFeeXlm": "7.4493542"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "204550876",
+            "minResourceFeeXlm": "20.4550876"
+          }
+        ]
+      },
+      {
+        "name": "Blend v2 Pool Factory",
+        "category": "Lending",
+        "contractId": "CACUXRNBUFV7BFPKUDLVJFQI6H7EHHNSJPOFJSCWJCYUUYMORM6C63AL",
+        "sourceUrl": "https://github.com/blend-capital/blend-ui/blob/main/mainnet-deployments.md",
+        "executableKind": "WASM",
+        "wasmHash": "31328050548831f63d2b72e37bcfd0bb7371b7907135755dbe09ed434d755ca9",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 66896654,
+        "codeLiveUntilLedger": 68081701,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 66896654,
+        "ledgersRemaining": 693620,
+        "estimatedDaysRemaining": 40.14,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "252703",
+            "minResourceFeeXlm": "0.0252703"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "35951472",
+            "minResourceFeeXlm": "3.5951472"
+          }
+        ]
+      },
+      {
+        "name": "Comet BLND:USDC Pool",
+        "category": "DEX / Backstop",
+        "contractId": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+        "sourceUrl": "https://github.com/blend-capital/blend-ui/blob/main/mainnet-deployments.md",
+        "executableKind": "WASM",
+        "wasmHash": "8abc28913035c07411ed5d134e6bfeab4723d97ddd4d1a22a0605d35c94d1a36",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 66722110,
+        "codeLiveUntilLedger": 68901646,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 66722110,
+        "ledgersRemaining": 519076,
+        "estimatedDaysRemaining": 30.04,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "340702",
+            "minResourceFeeXlm": "0.0340702"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "162540515",
+            "minResourceFeeXlm": "16.2540515"
+          }
+        ]
+      },
+      {
+        "name": "Soroswap Factory",
+        "category": "DEX",
+        "contractId": "CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2",
+        "sourceUrl": "https://docs.soroswap.finance/",
+        "executableKind": "WASM",
+        "wasmHash": "5db738b05d9148128a240b0e2c1cb935c2805192bf98a579421aacda364c8dae",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 67234828,
+        "codeLiveUntilLedger": 67235018,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 67234828,
+        "ledgersRemaining": 1031794,
+        "estimatedDaysRemaining": 59.71,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "24829318",
+            "minResourceFeeXlm": "2.4829318"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "98604693",
+            "minResourceFeeXlm": "9.8604693"
+          }
+        ]
+      },
+      {
+        "name": "Soroswap Router",
+        "category": "DEX",
+        "contractId": "CAG5LRYQ5JVEUI5TEID72EYOVX44TTUJT5BQR2J6J77FH65PCCFAJDDH",
+        "sourceUrl": "https://docs.soroswap.finance/",
+        "executableKind": "WASM",
+        "wasmHash": "4c3db3ebd2d6a2ab23de1f622eaabb39501539b4611b68622ec4e47f76c4ba07",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 67256390,
+        "codeLiveUntilLedger": 67255250,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 67255250,
+        "ledgersRemaining": 1052216,
+        "estimatedDaysRemaining": 60.89,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "84540063",
+            "minResourceFeeXlm": "8.4540063"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "345906003",
+            "minResourceFeeXlm": "34.5906003"
+          }
+        ]
+      },
+      {
+        "name": "Reflector Oracle (Pubnet)",
+        "category": "Oracle",
+        "contractId": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+        "sourceUrl": "https://reflector.network/",
+        "executableKind": "WASM",
+        "wasmHash": "25fc306065cbb9b05461db78ec259802cb916053ba5b3ab911b0a72dd1a81439",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 67233646,
+        "codeLiveUntilLedger": 67100538,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 67100538,
+        "ledgersRemaining": 897504,
+        "estimatedDaysRemaining": 51.94,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "113493845",
+            "minResourceFeeXlm": "11.3493845"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "382718734",
+            "minResourceFeeXlm": "38.2718734"
+          }
+        ]
+      },
+      {
+        "name": "KALE Token (SAC)",
+        "category": "Token",
+        "contractId": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+        "sourceUrl": "https://developers.stellar.org/docs/build/guides/tokens/custom-sac-admin#in-the-wild",
+        "executableKind": "STELLAR_ASSET",
+        "wasmHash": null,
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 66315879,
+        "codeLiveUntilLedger": null,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 66315879,
+        "ledgersRemaining": 112845,
+        "estimatedDaysRemaining": 6.53,
+        "riskTier": "CRITICAL",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "184354",
+            "minResourceFeeXlm": "0.0184354"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "636688",
+            "minResourceFeeXlm": "0.0636688"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "1315188",
+            "minResourceFeeXlm": "0.1315188"
+          }
+        ]
+      },
+      {
+        "name": "KALE Custom Admin",
+        "category": "Token Admin",
+        "contractId": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+        "sourceUrl": "https://developers.stellar.org/docs/build/guides/tokens/custom-sac-admin#in-the-wild",
+        "executableKind": "WASM",
+        "wasmHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 69311753,
+        "codeLiveUntilLedger": 69300362,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 69300362,
+        "ledgersRemaining": 3097328,
+        "estimatedDaysRemaining": 179.24,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "2119831",
+            "minResourceFeeXlm": "0.2119831"
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": "0f0609088d61282970c98b328ef4923f52f95e421aef34436ff25f27daff7de1"
+}

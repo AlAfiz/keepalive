@@ -1,0 +1,151 @@
+{
+  "report": {
+    "schemaVersion": "1.0.0",
+    "generatedAt": "2026-12-26T17:37:33.939Z",
+    "network": "testnet",
+    "networkPassphrase": "Test SDF Network ; September 2015",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "latestLedger": 6456597,
+    "ledgersPerDayEstimate": 17280,
+    "summary": {
+      "totalScanned": 3,
+      "healthy": 1,
+      "warning": 2,
+      "critical": 0,
+      "archived": 0,
+      "cap85ExternalRefs": 0
+    },
+    "contracts": [
+      {
+        "name": "KeepAliveVault (Testnet)",
+        "category": "KeepAlive Infrastructure",
+        "contractId": "CABCIQT3GHYPGOAACF3XPKUIXBYKEBWZ47Z5RB57CFCRKBUSHC55SA3I",
+        "executableKind": "WASM",
+        "wasmHash": "e9427f3b76755dd25a6ec238e58a27a5103ccaeef5cebfede3b080a597fdeabe",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 6974755,
+        "codeLiveUntilLedger": 6974755,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 6974755,
+        "ledgersRemaining": 518158,
+        "estimatedDaysRemaining": 29.99,
+        "riskTier": "WARNING",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "30751",
+            "minResourceFeeXlm": "0.0030751"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "93011446",
+            "minResourceFeeXlm": "9.3011446"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "232482487",
+            "minResourceFeeXlm": "23.2482487"
+          }
+        ]
+      },
+      {
+        "name": "DemoTarget (Testnet)",
+        "category": "KeepAlive Demo Target",
+        "contractId": "CBIGVESTFAZ273AGFHAHIZND3SSOE3KJIMMJVHGS6BFQRONVBQ55EONL",
+        "executableKind": "WASM",
+        "wasmHash": "8da09534fff72e4635b39435d5f7c8b60f6765d9a6eddc7260782e79cd72a72b",
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 6627252,
+        "codeLiveUntilLedger": 6627251,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 6627251,
+        "ledgersRemaining": 170654,
+        "estimatedDaysRemaining": 9.88,
+        "riskTier": "WARNING",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "9869006",
+            "minResourceFeeXlm": "0.9869006"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "39266519",
+            "minResourceFeeXlm": "3.9266519"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "83362791",
+            "minResourceFeeXlm": "8.3362791"
+          }
+        ]
+      },
+      {
+        "name": "Native XLM SAC (Testnet)",
+        "category": "Native Asset",
+        "contractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "executableKind": "STELLAR_ASSET",
+        "wasmHash": null,
+        "isCap85ExternalRef": false,
+        "cap85OwnerContract": null,
+        "cap85Tag": null,
+        "instanceLiveUntilLedger": 9564414,
+        "codeLiveUntilLedger": null,
+        "cap85RefLiveUntilLedger": null,
+        "effectiveLiveUntilLedger": 9564414,
+        "ledgersRemaining": 3107817,
+        "estimatedDaysRemaining": 179.85,
+        "riskTier": "HEALTHY",
+        "rentQuotes": [
+          {
+            "label": "+30d",
+            "targetLedgersFromNow": 518400,
+            "estimatedDays": 30,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "+90d",
+            "targetLedgersFromNow": 1555200,
+            "estimatedDays": 90,
+            "simulated": true,
+            "minResourceFeeStroops": "5853",
+            "minResourceFeeXlm": "0.0005853"
+          },
+          {
+            "label": "Max (~180d)",
+            "targetLedgersFromNow": 3110400,
+            "estimatedDays": 180,
+            "simulated": true,
+            "minResourceFeeStroops": "8012",
+            "minResourceFeeXlm": "0.0008012"
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": "3e66a614a191a357f4afc713aae30e2777af6f9555e81b2b8b5dc3b55295bfa2"
+}
