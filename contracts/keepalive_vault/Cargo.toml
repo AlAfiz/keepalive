@@ -1,0 +1,16 @@
+[package]
+name = "keepalive-vault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pre-funded native-XLM policy & permissionless keeper bounty vault for Soroban TTL renewals (CAP-78 & CAP-85)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

@@ -1,0 +1,20 @@
+{
+  "name": "@keepalive/keeper",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CLI keeper bot and ExtendFootprintTTLOp / RestoreFootprintOp manager for KeepAliveVault on Stellar Protocol 30",
+  "bin": {
+    "keepalive": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@keepalive/scanner": "0.1.0",
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}

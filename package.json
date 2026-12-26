@@ -1,0 +1,28 @@
+{
+  "name": "keepalive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KeepAlive (TTLGuard) — Soroban State Archival Scanner, XLM Renewal Vault & Permissionless Keeper Bot on Stellar Protocol 30 (Bell)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "dev:web": "npm run dev --workspace=@keepalive/web",
+    "keeper": "npm run start --workspace=@keepalive/keeper --"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

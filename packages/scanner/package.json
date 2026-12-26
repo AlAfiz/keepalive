@@ -1,0 +1,24 @@
+{
+  "name": "@keepalive/scanner",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Live Stellar Protocol 30 RPC state-archival TTL scanner (instance, Wasm code, CAP-85 external executable refs) and ExtendFootprintTTLOp rent estimator",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./watchlist": "./watchlist.mainnet.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}
