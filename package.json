@@ -12,10 +12,10 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present",
+    "build": "npm run build --workspace=@keepalive/scanner && npm run build --workspace=@keepalive/keeper && npm run build --workspace=@keepalive/web",
+    "test": "npm run test --workspace=@keepalive/scanner && npm run test --workspace=@keepalive/keeper",
+    "typecheck": "npm run build --workspace=@keepalive/scanner && npm run typecheck --workspace=@keepalive/keeper && npm run typecheck --workspace=@keepalive/web",
+    "lint": "npm run typecheck",
     "dev:web": "npm run dev --workspace=@keepalive/web",
     "keeper": "npm run start --workspace=@keepalive/keeper --"
   },
