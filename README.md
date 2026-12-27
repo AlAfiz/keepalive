@@ -36,7 +36,7 @@ flowchart LR
   subgraph Testnet["Testnet (Live On-Chain Execution)"]
     Owner["Policy Owner (Varial / CLI)"] -->|"create_policy / fund_policy / pause / withdraw"| Vault["KeepAliveVault (CAP-78 + XLM SAC)"]
     Keeper["Permissionless Keeper (CLI / Web)"] -->|"renew(policy_id, keeper)"| Vault
-    Vault -->|"deployer.extend_ttl_with_limits"| Target["DemoTarget (Instance + Code + CAP-85 Ref)"]
+    Vault -->|"deployer.extend_ttl_with_limits"| Target["DemoTarget (Instance + Code; scanner supports CAP-85 Refs)"]
     Vault -->|"XLM SAC bounty transfer"| Keeper
     Keeper -->|"ExtendFootprintTTLOp / RestoreFootprintOp"| Persist["DemoTarget Persistent ContractData Keys"]
   end
@@ -65,7 +65,11 @@ All addresses and transaction hashes below are recorded in [evidence/testnet-dep
 | `DemoTarget::initialize` | `1af7b7bc73eccd334a1fc03e287ee3e23655804c4f716d1e9ec1d02b43558e2f` | Initialized `"KeepAlive Live Demo Target"` | [View TX](https://stellar.expert/explorer/testnet/tx/1af7b7bc73eccd334a1fc03e287ee3e23655804c4f716d1e9ec1d02b43558e2f) |
 | `DemoTarget::set_entry` | `f1a41cf548486c29fe4256980d318d3cc8b2bc53936c5813c7e152c6c2cb8f75` | Wrote persistent `price_feed = "XLM/USD=0.25"` | [View TX](https://stellar.expert/explorer/testnet/tx/f1a41cf548486c29fe4256980d318d3cc8b2bc53936c5813c7e152c6c2cb8f75) |
 | `KeepAliveVault::create_policy` | `e4ede21213a01bc0955a7a7fe98a7d9e1eb25b03d8619007108f874b9484c2c4` | Policy #1: 10 XLM deposit, 1 XLM bounty, CAP-78 `extend_to=2500000`, `min=1000`, `max=50000`, `cooldown=20` | [View TX](https://stellar.expert/explorer/testnet/tx/e4ede21213a01bc0955a7a7fe98a7d9e1eb25b03d8619007108f874b9484c2c4) |
-| `KeepAliveVault::renew` | `92d8bbb6c6b4abe09248b28fe3586025b2bdf336ecd475718e534f2b198138bb` | Executed by keeper `GCZ2TN...2KY` at ledger `6456415`; paid `1 XLM` bounty (`9 XLM` remaining); `DemoTarget` post-renew `liveUntilLedger: 6627252` @ ledger `6456421` | [View TX](https://stellar.expert/explorer/testnet/tx/92d8bbb6c6b4abe09248b28fe3586025b2bdf336ecd475718e534f2b198138bb) |
+| `KeepAliveVault::renew` (#1) | `92d8bbb6c6b4abe09248b28fe3586025b2bdf336ecd475718e534f2b198138bb` | Executed by keeper `GCZ2TN...2KY` at ledger `6456415`; paid `1 XLM` bounty (`9 XLM` remaining); `DemoTarget` post-renew `liveUntilLedger: 6627252` @ ledger `6456421` | [View TX](https://stellar.expert/explorer/testnet/tx/92d8bbb6c6b4abe09248b28fe3586025b2bdf336ecd475718e534f2b198138bb) |
+| `KeepAliveVault::renew` (#2 — Exact Pre/Post Delta) | `90c1f4d7ab5bb5e90893d81fa36f825f0b9c806debcd861ecd8de577a3f66ee3` | Executed at ledger `6471774`; paid `1 XLM` bounty (`8 XLM` remaining); **`DemoTarget` `liveUntilLedger`: `6,627,252` → `6,677,252` (`+50,000` ledgers exact CAP-78 `max_extension` clamp!)** | [View TX](https://stellar.expert/explorer/testnet/tx/90c1f4d7ab5bb5e90893d81fa36f825f0b9c806debcd861ecd8de577a3f66ee3) |
+| `ExtendFootprintTTLOp` (`DemoTarget::price_feed`) | `11c557c38cb6efc0b980a944d7f2bc5c3380249e991e06bf2a0240e984f28d7e` | Off-chain persistent key TTL extension (`+518,400` ledgers) → new `liveUntilLedger: 6,990,182` | [View TX](https://stellar.expert/explorer/testnet/tx/11c557c38cb6efc0b980a944d7f2bc5c3380249e991e06bf2a0240e984f28d7e) |
+| `KeepAliveVault::pause` (Policy #2 — Judge Mode Case 2) | `b719a15dfc3654387d7ccc7d44c98c138a4984e5bd11bc945ba2271705146301` | Paused Policy #2 (created in tx `4a382f...cded`) so live Judge Mode `renew(#2)` proves `Error(Contract, #4) PolicyPaused` | [View TX](https://stellar.expert/explorer/testnet/tx/b719a15dfc3654387d7ccc7d44c98c138a4984e5bd11bc945ba2271705146301) |
+| `KeepAliveVault::create_policy` (Policy #3 — Judge Mode Case 3) | `c2a82115d176e94afa6c58028189a2689cf62c6411b8d493a0d282fc250c4348` | Created 0-XLM-budget Policy #3 (`bounty = 1 XLM`) so live Judge Mode `renew(#3)` proves `Error(Contract, #6) InsufficientBudget` | [View TX](https://stellar.expert/explorer/testnet/tx/c2a82115d176e94afa6c58028189a2689cf62c6411b8d493a0d282fc250c4348) |
 
 - **Stellar Registry Verification Status:** *Skipped (optional)* — deterministic optimized Wasm hashes are recorded above and in `evidence/testnet-deployment.json`.
 
@@ -128,13 +132,13 @@ npm run dev:web
    - Open the dashboard directly on **Tab 1 (`MAINNET · READ-ONLY`)**.
    - Explain: *"On Stellar Soroban, smart contract state silently expires and archives unless rent is paid — like a domain expiring and taking your dApp offline. KeepAlive scans real Mainnet contracts live."*
    - Point directly to **KALE Token SAC (`6.5d` CRITICAL, `0.0184 XLM` to extend +30d)** and **Blend v2 Backstop (`28.5d` WARNING)**, click **Re-scan Live RPC**, and click **Download JSON Audit Bundle**.
-2. **[0:20–0:65] Live Testnet Renewal Vault (Tab 2 — Testnet Keeper Vault):**
+2. **[0:20–1:05] Live Testnet Renewal Vault (Tab 2 — Testnet Keeper Vault):**
    - Switch to **Tab 2 (`TESTNET · LIVE ON-CHAIN`)** and connect **Varial** via Stellar Wallets Kit.
    - Show live `KeepAliveVault` XLM balance, `DemoTarget` instance/code TTL, and Policy #1 (`CAP-78 max_extension=50,000`, `1 XLM` keeper bounty).
    - Click **Run Keeper Renewal**, sign in Varial, and highlight the **Before → After `liveUntilLedger` delta (+50,000 ledgers)**, keeper bounty received, and clickable Stellar Expert tx link.
    - Scroll to the **External Persistent Keys (`ExtendFootprintTTLOp`)** panel and click **Simulate Rent** to show honest handling of Soroban's cross-contract persistent key boundary.
-3. **[0:65–0:95] Adversarial Judge Mode (Tab 3 — Fail-Closed Proofs):**
+3. **[1:05–1:35] Adversarial Judge Mode (Tab 3 — Fail-Closed Proofs):**
    - Switch to **Tab 3 (`FAIL-CLOSED PROOFS`)** and click **Simulate All 7 Live**.
    - Show live Testnet RPC rejecting invalid CAP-78 windows (`#7`), zero bounties (`#8`), unauthorized admin calls, and confirming Policy #1's CAP-78 clamp bounds alongside the 12/12 Rust unit tests.
-4. **[0:95–1:15] CLI Keeper & Closing:**
+4. **[1:35–1:55] CLI Keeper & Closing:**
    - Show a 5-second terminal glimpse of `npm run keeper -- watch --network testnet --dry-run --once` and `cargo test --workspace` (12/12 green). Wrap up!

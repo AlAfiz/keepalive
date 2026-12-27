@@ -653,7 +653,8 @@ export function TestnetVaultTab({ walletAddress, onConnectWallet }: Props) {
           <div className="flex items-center gap-2">
             <KeyRound className="h-4 w-4 text-sky-400" />
             <h3 className="text-sm font-semibold text-slate-100">
-              External Persistent Keys (`ExtendFootprintTTLOp`)
+              External Persistent Keys (
+              <code className="font-mono text-sky-300">ExtendFootprintTTLOp</code>)
             </h3>
           </div>
           <p className="text-xs leading-relaxed text-slate-400">

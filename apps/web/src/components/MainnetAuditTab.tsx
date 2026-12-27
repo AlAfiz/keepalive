@@ -406,12 +406,25 @@ export function MainnetAuditTab() {
                     </span>
                   </td>
 
-                  <td className="px-4 py-3 font-mono text-slate-200">
+                  <td className="px-4 py-3 font-mono text-[11px] text-slate-200">
                     {q30?.simulated && q90?.simulated ? (
-                      <div>
-                        <span>{q30.minResourceFeeXlm} XLM</span>
-                        <span className="mx-1 text-slate-500">/</span>
-                        <span className="text-emerald-300">{q90.minResourceFeeXlm} XLM</span>
+                      <div className="space-y-0.5">
+                        <div>
+                          <span className="text-slate-500">+30d: </span>
+                          {c.estimatedDaysRemaining !== null && c.estimatedDaysRemaining >= 30 ? (
+                            <span className="text-slate-400">No-op (already &ge; 30d)</span>
+                          ) : (
+                            <span className="text-slate-100">{q30.minResourceFeeXlm} XLM</span>
+                          )}
+                        </div>
+                        <div>
+                          <span className="text-slate-500">+90d: </span>
+                          {c.estimatedDaysRemaining !== null && c.estimatedDaysRemaining >= 90 ? (
+                            <span className="text-slate-400">No-op (already &ge; 90d)</span>
+                          ) : (
+                            <span className="text-emerald-300">{q90.minResourceFeeXlm} XLM</span>
+                          )}
+                        </div>
                       </div>
                     ) : (
                       <span className="text-slate-500">Unavailable</span>

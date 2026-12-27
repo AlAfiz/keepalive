@@ -54,6 +54,47 @@
       "totalRenewals": 1,
       "postRenewObservedLatestLedger": 6456421,
       "postRenewDemoTargetLiveUntilLedger": 6627252
+    },
+    "createPolicy2ForPausedJudgeProof": {
+      "hash": "4a382f92e7000ec6c7c62a05260e14590aefd6c73c952f6c205f5b096638cded",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4a382f92e7000ec6c7c62a05260e14590aefd6c73c952f6c205f5b096638cded",
+      "policyId": 2,
+      "initialDepositStroops": "10000000"
+    },
+    "pausePolicy2": {
+      "hash": "b719a15dfc3654387d7ccc7d44c98c138a4984e5bd11bc945ba2271705146301",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b719a15dfc3654387d7ccc7d44c98c138a4984e5bd11bc945ba2271705146301",
+      "policyId": 2,
+      "paused": true
+    },
+    "createPolicy3ForZeroBudgetJudgeProof": {
+      "hash": "c2a82115d176e94afa6c58028189a2689cf62c6411b8d493a0d282fc250c4348",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c2a82115d176e94afa6c58028189a2689cf62c6411b8d493a0d282fc250c4348",
+      "policyId": 3,
+      "initialDepositStroops": "0",
+      "bountyPerRenewStroops": "10000000"
+    },
+    "secondRenewalWithExactDelta": {
+      "hash": "90c1f4d7ab5bb5e90893d81fa36f825f0b9c806debcd861ecd8de577a3f66ee3",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/90c1f4d7ab5bb5e90893d81fa36f825f0b9c806debcd861ecd8de577a3f66ee3",
+      "policyId": 1,
+      "ledger": 6471774,
+      "bountyPaidStroops": "10000000",
+      "budgetRemainingStroops": "80000000",
+      "totalRenewals": 2,
+      "preRenewObservedLatestLedger": 6471772,
+      "preRenewDemoTargetLiveUntilLedger": 6627252,
+      "postRenewObservedLatestLedger": 6471774,
+      "postRenewDemoTargetLiveUntilLedger": 6677252,
+      "exactTtlDeltaLedgers": 50000
+    },
+    "extendPersistentPriceFeedKey": {
+      "hash": "11c557c38cb6efc0b980a944d7f2bc5c3380249e991e06bf2a0240e984f28d7e",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/11c557c38cb6efc0b980a944d7f2bc5c3380249e991e06bf2a0240e984f28d7e",
+      "operation": "ExtendFootprintTTLOp",
+      "key": "DemoKey::Entry(Symbol(\"price_feed\"))",
+      "ledgersToExtend": 518400,
+      "newLiveUntilLedger": 6990182
     }
   }
 }

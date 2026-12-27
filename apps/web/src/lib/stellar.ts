@@ -14,7 +14,7 @@ import {
   xdr,
 } from "@stellar/stellar-sdk";
 import { signWithWallet } from "./wallet";
-import { explorerTxUrl, stroopsToXlm } from "./format";
+import { explorerTxUrl, shortAddress, stroopsToXlm } from "./format";
 
 export const CONFIG = {
   mainnetRpcUrl: import.meta.env.VITE_MAINNET_RPC_URL || "https://mainnet.sorobanrpc.com",
@@ -406,7 +406,35 @@ export async function simulateJudgeAttack(caseNumber: 1 | 2 | 3 | 4 | 5 | 6 | 7)
   }
 
   if (caseNumber === 3) {
-    // InsufficientBudget probe: attempt withdraw() exceeding Policy #1 budget or renew() on underfunded policy
+    // Prefer a real underfunded (budget < bounty), unpaused Testnet policy so renew() returns Error(Contract, #6) live.
+    const policies = (
+      ((await simulateReadOnly(server, CONFIG.vaultContractId, "list_policies", [
+        nativeToScVal(1n, { type: "u64" }),
+        nativeToScVal(50, { type: "u32" }),
+      ])) as Record<string, unknown>[]) ?? []
+    ).map(toUiPolicy);
+
+    const underfunded = policies.find(
+      (p) => !p.paused && p.budgetRemaining < p.bountyPerRenew,
+    );
+
+    if (underfunded) {
+      const sim = await runSim(
+        contract.call(
+          "renew",
+          nativeToScVal(BigInt(underfunded.id), { type: "u64" }),
+          Address.fromString(attackerPub).toScVal(),
+        ),
+      );
+      return {
+        blocked: rpc.Api.isSimulationError(sim),
+        liveMode: "LIVE_RPC_SIMULATION",
+        rawError: rpc.Api.isSimulationError(sim) ? sim.error : undefined,
+        detail: `Live Testnet RPC rejected renew() on underfunded Policy #${underfunded.id} (budget ${stroopsToXlm(underfunded.budgetRemaining)} XLM < bounty ${stroopsToXlm(underfunded.bountyPerRenew)} XLM) with Error(Contract, #6) InsufficientBudget.`,
+      };
+    }
+
+    // Honest fallback if no 0-budget policy has been created on Testnet yet
     const sim = await runSim(
       contract.call(
         "withdraw",
@@ -419,12 +447,17 @@ export async function simulateJudgeAttack(caseNumber: 1 | 2 | 3 | 4 | 5 | 6 | 7)
       liveMode: "LIVE_RPC_SIMULATION",
       rawError: rpc.Api.isSimulationError(sim) ? sim.error : undefined,
       detail:
-        "Live Testnet RPC rejected over-budget withdrawal (Error(Contract, #6) InsufficientBudget / Auth guard). Unit test judge_3_renew_insufficient_budget_fails_closed proves renew() fails closed with #6 when budget < bounty.",
+        "No underfunded Testnet policy exists yet; simulated over-budget withdraw() on Policy #1 instead. Create a 0-XLM-deposit Policy #3 to observe live renew() fail with Error(Contract, #6) InsufficientBudget (also proven in judge_3_renew_insufficient_budget_fails_closed).",
     };
   }
 
   if (caseNumber === 4) {
-    // Non-owner admin attack: random attacker calls withdraw() on Policy #1
+    // Non-owner admin attack: read Policy #1 owner dynamically and simulate withdraw() as random attacker
+    const p1 = toUiPolicy(
+      (await simulateReadOnly(server, CONFIG.vaultContractId, "get_policy", [
+        nativeToScVal(1n, { type: "u64" }),
+      ])) as Record<string, unknown>,
+    );
     const sim = await runSim(
       contract.call(
         "withdraw",
@@ -437,7 +470,7 @@ export async function simulateJudgeAttack(caseNumber: 1 | 2 | 3 | 4 | 5 | 6 | 7)
       return {
         blocked: true,
         liveMode: "LIVE_RPC_SIMULATION",
-        rawError: `Host requires owner signature (auth entries: ${authAddresses.join(", ") || "policy.owner.require_auth()"}). Attacker ${attackerPub.slice(0, 8)}... cannot sign for Policy #1 owner GDSFBF...7GT3.`,
+        rawError: `Host requires owner signature (auth entries: ${authAddresses.join(", ") || "policy.owner.require_auth()"}). Attacker ${shortAddress(attackerPub)} cannot sign for Policy #1 owner ${shortAddress(p1.owner)}.`,
         detail:
           "Soroban host authorization strictly binds withdraw()/pause()/update_policy() to policy.owner; submitting with attacker's signature fails with Error(Auth, InvalidAction).",
       };

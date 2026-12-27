@@ -1,6 +1,8 @@
 #!/usr/bin/env node
+import { realpathSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Keypair, Networks, rpc } from "@stellar/stellar-sdk";
 import {
   exportEvidenceBundle,
@@ -438,9 +440,14 @@ async function main(): Promise<void> {
   }
 }
 
-const isDirectRun =
-  process.argv[1] !== undefined &&
-  (process.argv[1].endsWith("cli.ts") || process.argv[1].endsWith("cli.js"));
+const isDirectRun = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+})();
 
 if (isDirectRun) {
   main().catch((err) => {

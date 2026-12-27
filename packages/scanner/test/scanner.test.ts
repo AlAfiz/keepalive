@@ -81,7 +81,7 @@ describe("@keepalive/scanner", () => {
     expect(sanitizeRpcUrl("https://user:pass@rpc.example.com/v1?api_key=secret")).toBe(
       "https://rpc.example.com/v1",
     );
-    expect(sanitizeRpcUrl("https://stellar.liquify.com/api=41EEWAH79Y5OCGI7/mainnet")).toBe(
+    expect(sanitizeRpcUrl("https://stellar.liquify.com/api=TEST_DUMMY_KEY_123/mainnet")).toBe(
       "https://stellar.liquify.com/api=[REDACTED]/mainnet",
     );
   });
