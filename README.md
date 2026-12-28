@@ -2,6 +2,9 @@
 
 > On Stellar Soroban, smart contract data quietly expires and gets archived unless someone pays rent — like a domain name expiring and knocking your app offline. **`KeepAlive`** scans real mainnet contracts for expiring state, lets teams pre-fund a safe XLM renewal vault, and pays permissionless keepers a capped bounty to extend TTLs automatically.
 
+- **Live Demo:** https://keepalive-web-chi.vercel.app/
+- **Repository:** https://github.com/AlAfiz/keepalive
+
 Built for **Stellar Hacks: Full Orbit** on **Stellar Protocol 30 ("Bell")** (`soroban-sdk 30.x`, `stellar-cli 30.0.1`, `@stellar/stellar-sdk 17.4.0`, `Node >= 22.12`).
 
 ---
@@ -11,7 +14,7 @@ Built for **Stellar Hacks: Full Orbit** on **Stellar Protocol 30 ("Bell")** (`so
 | Layer | Environment | Execution Mode | What Is Verified |
 | --- | --- | --- | --- |
 | **Mainnet Health Audit** (`packages/scanner` + Web Tab 1) | **Mainnet (`PUBLIC`)** | **Read-Only Telemetry** | Live `getLatestLedger`, `getLedgerEntries` (instance, Wasm code, CAP-85 external ref), and `simulateTransaction` `ExtendFootprintTTLOp` rent quotes across 11 verified Mainnet contracts ([evidence/mainnet-scan.json](./evidence/mainnet-scan.json)). |
-| **Keeper Vault & Demo Target** (`contracts/*` + Web Tab 2 + `packages/keeper`) | **Testnet (`TESTNET`)** | **Live On-Chain Execution** | Deployed `KeepAliveVault` & `DemoTarget`, funded native XLM SAC policy, live keeper `renew()` tx, live `ExtendFootprintTTLOp` simulation/submission via Stellar Wallets Kit (Varial / Albedo / xBull). |
+| **Keeper Vault & Demo Target** (`contracts/*` + Web Tab 2 + `packages/keeper`) | **Testnet (`TESTNET`)** | **Live On-Chain Execution** | Deployed `KeepAliveVault` & `DemoTarget` with 3 on-chain policies (active funded Policy #1, paused Policy #2, 0-budget Policy #3), live keeper `renew()` txs, and live `ExtendFootprintTTLOp` via Stellar Wallets Kit (Varial / Albedo / xBull). |
 | **Adversarial Judge Mode** (`contracts/keepalive_vault/src/test.rs` + Web Tab 3) | **Unit Tests + Testnet RPC** | **Unit Proofs + Live Simulation** | 12/12 Rust unit tests passing (including all 7 fail-closed / CAP-78 clamp checks) + live `rpc.simulateTransaction` attack probes against the deployed Testnet vault. |
 
 ### Honest Soroban Protocol 26 / 28 / 30 Boundaries
@@ -123,22 +126,3 @@ npm run keeper -- extend-keys --network testnet --contract CBIGVESTFAZ273AGFHAHI
 # 7. Launch the developer dashboard locally
 npm run dev:web
 ```
-
----
-
-## 7. Demo Video Script (90–120 Seconds)
-
-1. **[0:00–0:20] Problem & Hook (Tab 1 — Mainnet Health Audit):**
-   - Open the dashboard directly on **Tab 1 (`MAINNET · READ-ONLY`)**.
-   - Explain: *"On Stellar Soroban, smart contract state silently expires and archives unless rent is paid — like a domain expiring and taking your dApp offline. KeepAlive scans real Mainnet contracts live."*
-   - Point directly to **KALE Token SAC (`6.5d` CRITICAL, `0.0184 XLM` to extend +30d)** and **Blend v2 Backstop (`28.5d` WARNING)**, click **Re-scan Live RPC**, and click **Download JSON Audit Bundle**.
-2. **[0:20–1:05] Live Testnet Renewal Vault (Tab 2 — Testnet Keeper Vault):**
-   - Switch to **Tab 2 (`TESTNET · LIVE ON-CHAIN`)** and connect **Varial** via Stellar Wallets Kit.
-   - Show live `KeepAliveVault` XLM balance, `DemoTarget` instance/code TTL, and Policy #1 (`CAP-78 max_extension=50,000`, `1 XLM` keeper bounty).
-   - Click **Run Keeper Renewal**, sign in Varial, and highlight the **Before → After `liveUntilLedger` delta (+50,000 ledgers)**, keeper bounty received, and clickable Stellar Expert tx link.
-   - Scroll to the **External Persistent Keys (`ExtendFootprintTTLOp`)** panel and click **Simulate Rent** to show honest handling of Soroban's cross-contract persistent key boundary.
-3. **[1:05–1:35] Adversarial Judge Mode (Tab 3 — Fail-Closed Proofs):**
-   - Switch to **Tab 3 (`FAIL-CLOSED PROOFS`)** and click **Simulate All 7 Live**.
-   - Show live Testnet RPC rejecting invalid CAP-78 windows (`#7`), zero bounties (`#8`), unauthorized admin calls, and confirming Policy #1's CAP-78 clamp bounds alongside the 12/12 Rust unit tests.
-4. **[1:35–1:55] CLI Keeper & Closing:**
-   - Show a 5-second terminal glimpse of `npm run keeper -- watch --network testnet --dry-run --once` and `cargo test --workspace` (12/12 green). Wrap up!

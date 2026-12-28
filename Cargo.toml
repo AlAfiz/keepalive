@@ -9,7 +9,7 @@ members = [
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/zakayola/keepalive"
+repository = "https://github.com/AlAfiz/keepalive"
 
 [workspace.dependencies]
 soroban-sdk = "30.0.0"
